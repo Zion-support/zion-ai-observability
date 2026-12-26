@@ -1,0 +1,28 @@
+name: Observability guide review
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'test_guide.py'
+      - 'test_browser.py'
+      - 'README.md'
+      - 'NETWORK.md'
+      - 'ZION_APP_NETWORK.md'
+      - '.github/workflows/observability-guide-review.yml'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check planning guide and navigation
+        run: python3 test_guide.py -v
+      - name: Install pinned browser test dependency
+        run: python3 -m pip install playwright==1.62.0
+      - name: Install Chromium
+        run: python3 -m playwright install --with-deps chromium
+      - name: Verify keyboard and responsive planning guide
+        run: python3 test_browser.py
