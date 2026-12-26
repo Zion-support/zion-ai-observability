@@ -46,6 +46,8 @@ class GuideChecks(unittest.TestCase):
     def test_navigation(self):
         self.assertIn("/en/zion-ai-observability/#task-example", DOC.links)
         self.assertIn("/en/discovery/#dq", DOC.links)
+        self.assertIn("/en/services/", DOC.links)
+        self.assertIn("/en/ai-governance-checklist/", DOC.links)
         for locale in ("pt", "es", "fr", "de"):
             self.assertIn(f"/{locale}/zion-ai-observability/", DOC.links)
         self.assertIn("/zion-app-network/app-selection-evidence-scorecard-2026.html", DOC.links)
